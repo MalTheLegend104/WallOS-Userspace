@@ -1,0 +1,52 @@
+From fede941c6e1948ad99e44eb3de2de83f94d7251f Mon Sep 17 00:00:00 2001
+From: MalTheLegend104 <79492634+MalTheLegend104@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 19:02:45 -0500
+Subject: [PATCH 1/2] makefiles
+
+---
+ Makefile     | 4 ++--
+ src/Makefile | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 292b4c3..3d75f09 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,13 +4,13 @@
+ # == CHANGE THE SETTINGS BELOW TO SUIT YOUR ENVIRONMENT =======================
+ 
+ # Your platform. See PLATS for possible values.
+-PLAT= guess
++PLAT= generic
+ 
+ # Where to install. The installation starts in the src and doc directories,
+ # so take care if INSTALL_TOP is not an absolute path. See the local target.
+ # You may want to make INSTALL_LMOD and INSTALL_CMOD consistent with
+ # LUA_ROOT, LUA_LDIR, and LUA_CDIR in luaconf.h.
+-INSTALL_TOP= /usr/local
++INSTALL_TOP= /wallos/sysroot/usr/local
+ INSTALL_BIN= $(INSTALL_TOP)/bin
+ INSTALL_INC= $(INSTALL_TOP)/include
+ INSTALL_LIB= $(INSTALL_TOP)/lib
+diff --git a/src/Makefile b/src/Makefile
+index 317cb85..0cbe898 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -6,12 +6,12 @@
+ # Your platform. See PLATS for possible values.
+ PLAT= guess
+ 
+-CC= gcc -std=gnu99
++CC= x86_64-wallos-gcc -std=gnu99 -z separate-code -z max-page-size=4096 -mno-red-zone
+ CFLAGS= -O2 -Wall -Wextra $(SYSCFLAGS) $(MYCFLAGS)
+ LDFLAGS= $(SYSLDFLAGS) $(MYLDFLAGS)
+ LIBS= -lm $(SYSLIBS) $(MYLIBS)
+ 
+-AR= ar rcu
++AR= x86_64-wallos-ar rcu
+ RANLIB= ranlib
+ RM= rm -f
+ UNAME= uname
+-- 
+2.47.3
+

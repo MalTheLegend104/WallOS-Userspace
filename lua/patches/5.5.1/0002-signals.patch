@@ -1,0 +1,25 @@
+From eed29617175597debd036bdaeafb8bfe5042856f Mon Sep 17 00:00:00 2001
+From: MalTheLegend104 <79492634+MalTheLegend104@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 19:03:08 -0500
+Subject: [PATCH 2/2] signals
+
+---
+ src/lua.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/lua.c b/src/lua.c
+index 858a04c..936fd66 100644
+--- a/src/lua.c
++++ b/src/lua.c
+@@ -59,7 +59,7 @@ static void setsignal (int sig, void (*handler)(int)) {
+ 
+ #else           /* }{ */
+ 
+-#define setsignal            signal
++#define setsignal(sig, handler)  ((void)(sig), (void)(handler))
+ 
+ #endif                               /* } */
+ 
+-- 
+2.47.3
+
